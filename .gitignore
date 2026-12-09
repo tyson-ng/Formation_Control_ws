@@ -1,0 +1,8 @@
+build/
+install/
+log/
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
+.vscode/

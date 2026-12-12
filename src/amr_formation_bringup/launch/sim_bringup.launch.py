@@ -7,6 +7,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
+
 def generate_launch_description():
     pkg_sim = get_package_share_directory('amr_formation_sim')
     pkg_bringup = get_package_share_directory('amr_formation_bringup')
@@ -24,6 +25,7 @@ def generate_launch_description():
     observer_node = Node(
         package='amr_formation_control',
         executable='formation_observer',
+        parameters=[{'use_sim_time': True}],
         output='screen',
     )
 
@@ -31,6 +33,7 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         arguments=['-d', rviz_config],
+        parameters=[{'use_sim_time': True}],
         condition=IfCondition(LaunchConfiguration('rviz')),
         output='screen',
     )

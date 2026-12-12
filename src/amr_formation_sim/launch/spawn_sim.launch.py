@@ -25,10 +25,10 @@ def generate_launch_description():
     )
 
     robots = [
-        {'name': 'robot1', 'x': '0.30',  'y': '0.00',  'z': '0.01'},
-        {'name': 'robot2', 'x': '0.00',  'y': '0.25',  'z': '0.01'},
-        {'name': 'robot3', 'x': '0.00',  'y': '-0.25', 'z': '0.01'},
-        {'name': 'robot4', 'x': '-0.30', 'y': '0.00',  'z': '0.01'},
+        {'name': 'robot1', 'x': '0.17',  'y': '0.15',  'z': '0.01'},  # Trước - Trái
+        {'name': 'robot2', 'x': '-0.23', 'y': '0.15',  'z': '0.01'},  # Sau - Trái
+        {'name': 'robot3', 'x': '-0.23', 'y': '-0.15', 'z': '0.01'},  # Sau - Phải
+        {'name': 'robot4', 'x': '0.17',  'y': '-0.15', 'z': '0.01'},  # Trước - Phải
     ]
 
     delayed_spawns = []

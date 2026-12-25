@@ -30,6 +30,10 @@ class FormationNode(Node):
     def __init__(self):
         super().__init__('formation_node')
 
+        # --- Tham số định tuyến topic (hỗ trợ chạy trực tiếp hoặc qua lớp Sim-to-Real) ---
+        self.declare_parameter('odom_topic_suffix', 'odom')       # 'odom' (lý tưởng) | 'odom_noisy' (có nhiễu cảm biến)
+        self.declare_parameter('cmd_vel_topic_suffix', 'cmd_vel') # 'cmd_vel' (trực tiếp) | 'cmd_vel_raw' (qua actuator_sim_node)
+
         # --- Tham số hình học khung ảo, cơ khí robot và bộ điều khiển ---
         self.declare_parameter('length', 0.40)              # Chiều dài hình chữ nhật đội hình (m)
         self.declare_parameter('width', 0.30)               # Chiều rộng hình chữ nhật đội hình (m)
@@ -57,6 +61,9 @@ class FormationNode(Node):
         self.b = float(self.get_parameter('wheel_separation').value)
         self.robot_names = ['robot1', 'robot2', 'robot3', 'robot4']
 
+        odom_suffix = str(self.get_parameter('odom_topic_suffix').value).lstrip('/')
+        cmd_suffix = str(self.get_parameter('cmd_vel_topic_suffix').value).lstrip('/')
+
         self.poses = {}
         self.last_odom_stamp = None
         self.cmd_pubs = {}
@@ -64,11 +71,11 @@ class FormationNode(Node):
         for name in self.robot_names:
             self.create_subscription(
                 Odometry,
-                f'/{name}/odom',
+                f'/{name}/{odom_suffix}',
                 lambda msg, r_name=name: self.odom_callback(msg, r_name),
                 10
             )
-            self.cmd_pubs[name] = self.create_publisher(Twist, f'/{name}/cmd_vel', 10)
+            self.cmd_pubs[name] = self.create_publisher(Twist, f'/{name}/{cmd_suffix}', 10)
 
         # Nhận mục tiêu tương tác từ công cụ "2D Goal Pose" trên RViz2
         self.create_subscription(PoseStamped, '/goal_pose', self.goal_pose_callback, 10)
@@ -96,7 +103,7 @@ class FormationNode(Node):
         self.dt = 0.05
         self.timer = self.create_timer(self.dt, self.control_loop)
         self.get_logger().info(
-            'Khoi dong Virtual Structure Core (Procrustes 2D + Reachability + Feedback Linearization + Cubic Bezier)'
+            f'Khoi dong Virtual Structure Core (odom=/{odom_suffix}, cmd=/{cmd_suffix})'
         )
 
     def odom_callback(self, msg: Odometry, robot_name: str):

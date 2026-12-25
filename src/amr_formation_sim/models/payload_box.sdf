@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="payload_box">
+    <link name="payload_link">
+      <inertial>
+        <mass>1.20</mass>
+        <inertia>
+          <ixx>0.00904</ixx>
+          <iyy>0.01604</iyy>
+          <izz>0.02500</izz>
+        </inertia>
+      </inertial>
+      <visual name="payload_visual">
+        <geometry>
+          <box><size>0.44 0.34 0.02</size></box>
+        </geometry>
+        <material>
+          <ambient>0.85 0.55 0.20 0.72</ambient>
+          <diffuse>0.85 0.55 0.20 0.72</diffuse>
+        </material>
+      </visual>
+      <collision name="payload_collision">
+        <geometry>
+          <box><size>0.44 0.34 0.02</size></box>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Khóa cứng đáy kiện hàng vào 4 mâm xoay thụ động turntable_link (cho phép 4 thân xe xoay tự do) -->
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_link</parent_link>
+      <child_model>robot1</child_model>
+      <child_link>turntable_link</child_link>
+      <detach_topic>/payload/detach_r1</detach_topic>
+      <attach_topic>/payload/attach_r1</attach_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_link</parent_link>
+      <child_model>robot2</child_model>
+      <child_link>turntable_link</child_link>
+      <detach_topic>/payload/detach_r2</detach_topic>
+      <attach_topic>/payload/attach_r2</attach_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_link</parent_link>
+      <child_model>robot3</child_model>
+      <child_link>turntable_link</child_link>
+      <detach_topic>/payload/detach_r3</detach_topic>
+      <attach_topic>/payload/attach_r3</attach_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_link</parent_link>
+      <child_model>robot4</child_model>
+      <child_link>turntable_link</child_link>
+      <detach_topic>/payload/detach_r4</detach_topic>
+      <attach_topic>/payload/attach_r4</attach_topic>
+    </plugin>
+
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>payload_link</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

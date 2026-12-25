@@ -4,6 +4,12 @@
   gz_type_name: "gz.msgs.Clock"
   direction: GZ_TO_ROS
 
+- ros_topic_name: "/payload/odom"
+  gz_topic_name: "/model/payload_box/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
 - ros_topic_name: "/robot1/cmd_vel"
   gz_topic_name: "/model/robot1/cmd_vel"
   ros_type_name: "geometry_msgs/msg/Twist"
@@ -18,6 +24,16 @@
   gz_topic_name: "/world/formation_world/model/robot1/link/lidar_link/sensor/lidar/scan"
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot1/imu"
+  gz_topic_name: "/world/formation_world/model/robot1/link/base_link/sensor/imu_sensor/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot1/turntable_wrench"
+  gz_topic_name: "/world/formation_world/model/robot1/joint/turntable_joint/sensor/turntable_ft/forcetorque"
+  ros_type_name: "geometry_msgs/msg/WrenchStamped"
+  gz_type_name: "gz.msgs.Wrench"
   direction: GZ_TO_ROS
 
 - ros_topic_name: "/robot2/cmd_vel"
@@ -35,6 +51,16 @@
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
+- ros_topic_name: "/robot2/imu"
+  gz_topic_name: "/world/formation_world/model/robot2/link/base_link/sensor/imu_sensor/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot2/turntable_wrench"
+  gz_topic_name: "/world/formation_world/model/robot2/joint/turntable_joint/sensor/turntable_ft/forcetorque"
+  ros_type_name: "geometry_msgs/msg/WrenchStamped"
+  gz_type_name: "gz.msgs.Wrench"
+  direction: GZ_TO_ROS
 
 - ros_topic_name: "/robot3/cmd_vel"
   gz_topic_name: "/model/robot3/cmd_vel"
@@ -51,6 +77,16 @@
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
+- ros_topic_name: "/robot3/imu"
+  gz_topic_name: "/world/formation_world/model/robot3/link/base_link/sensor/imu_sensor/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot3/turntable_wrench"
+  gz_topic_name: "/world/formation_world/model/robot3/joint/turntable_joint/sensor/turntable_ft/forcetorque"
+  ros_type_name: "geometry_msgs/msg/WrenchStamped"
+  gz_type_name: "gz.msgs.Wrench"
+  direction: GZ_TO_ROS
 
 - ros_topic_name: "/robot4/cmd_vel"
   gz_topic_name: "/model/robot4/cmd_vel"
@@ -66,4 +102,14 @@
   gz_topic_name: "/world/formation_world/model/robot4/link/lidar_link/sensor/lidar/scan"
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot4/imu"
+  gz_topic_name: "/world/formation_world/model/robot4/link/base_link/sensor/imu_sensor/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot4/turntable_wrench"
+  gz_topic_name: "/world/formation_world/model/robot4/joint/turntable_joint/sensor/turntable_ft/forcetorque"
+  ros_type_name: "geometry_msgs/msg/WrenchStamped"
+  gz_type_name: "gz.msgs.Wrench"
   direction: GZ_TO_ROS

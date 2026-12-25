@@ -20,6 +20,77 @@
       <collision name="chassis_collision">
         <geometry><cylinder><radius>0.055</radius><length>0.04</length></cylinder></geometry>
       </collision>
+
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.008</stddev>
+                <bias_mean>0.0005</bias_mean>
+                <bias_stddev>0.0002</bias_stddev>
+                <dynamic_bias_stddev>0.0002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.008</stddev>
+                <bias_mean>0.0005</bias_mean>
+                <bias_stddev>0.0002</bias_stddev>
+                <dynamic_bias_stddev>0.0002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.008</stddev>
+                <bias_mean>0.0005</bias_mean>
+                <bias_stddev>0.0002</bias_stddev>
+                <dynamic_bias_stddev>0.0002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.025</stddev>
+                <bias_mean>0.01</bias_mean>
+                <bias_stddev>0.005</bias_stddev>
+                <dynamic_bias_stddev>0.002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.025</stddev>
+                <bias_mean>0.01</bias_mean>
+                <bias_stddev>0.005</bias_stddev>
+                <dynamic_bias_stddev>0.002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.030</stddev>
+                <bias_mean>0.01</bias_mean>
+                <bias_stddev>0.005</bias_stddev>
+                <dynamic_bias_stddev>0.002</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300.0</dynamic_bias_correlation_time>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
     </link>
 
     <link name="heading_marker">
@@ -52,19 +123,37 @@
             <horizontal>
               <samples>360</samples>
               <resolution>1</resolution>
-              <min_angle>-3.14159</min_angle>
-              <max_angle>3.14159</max_angle>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
             </horizontal>
           </scan>
           <range>
-            <min>0.08</min>
-            <max>8.0</max>
-            <resolution>0.01</resolution>
+            <min>0.12</min>
+            <max>8.00</max>
+            <resolution>0.005</resolution>
           </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.012</stddev>
+          </noise>
         </ray>
         <always_on>1</always_on>
         <visualize>true</visualize>
       </sensor>
+    </link>
+
+    <!-- Khớp mâm xoay thụ động đặt lệch tâm epsilon = 0.03 m phía trước trục bánh -->
+    <link name="turntable_link">
+      <pose>0.03 0 0.095 0 0 0</pose>
+      <inertial>
+        <mass>0.03</mass>
+        <inertia><ixx>0.00002</ixx><iyy>0.00002</iyy><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="turntable_visual">
+        <geometry><cylinder><radius>0.014</radius><length>0.020</length></cylinder></geometry>
+        <material><ambient>0.95 0.78 0.1 1</ambient><diffuse>0.95 0.78 0.1 1</diffuse></material>
+      </visual>
     </link>
 
     <link name="left_wheel">
@@ -76,6 +165,25 @@
       </visual>
       <collision name="collision">
         <geometry><cylinder><radius>0.02305</radius><length>0.015</length></cylinder></geometry>
+        <surface>
+          <friction>
+            <ode>
+              <!-- fdir1 = trục Z (trục bánh) bất biến khi quay -> mu/slip1: trượt ngang, mu2/slip2: lăn dọc -->
+              <mu>0.60</mu>
+              <mu2>0.90</mu2>
+              <fdir1>0 0 1</fdir1>
+              <slip1>0.020</slip1>
+              <slip2>0.005</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>100000.0</kp>
+              <kd>10.0</kd>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
       </collision>
     </link>
 
@@ -88,6 +196,24 @@
       </visual>
       <collision name="collision">
         <geometry><cylinder><radius>0.02305</radius><length>0.015</length></cylinder></geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.60</mu>
+              <mu2>0.90</mu2>
+              <fdir1>0 0 1</fdir1>
+              <slip1>0.020</slip1>
+              <slip2>0.005</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>100000.0</kp>
+              <kd>10.0</kd>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
       </collision>
     </link>
 
@@ -96,7 +222,7 @@
       <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
       <collision name="collision">
         <geometry><sphere><radius>0.01</radius></sphere></geometry>
-        <surface><friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction></surface>
+        <surface><friction><ode><mu>0.05</mu><mu2>0.05</mu2></ode></friction></surface>
       </collision>
     </link>
 
@@ -105,12 +231,35 @@
       <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
       <collision name="collision">
         <geometry><sphere><radius>0.01</radius></sphere></geometry>
-        <surface><friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction></surface>
+        <surface><friction><ode><mu>0.05</mu><mu2>0.05</mu2></ode></friction></surface>
       </collision>
     </link>
 
     <joint name="marker_joint" type="fixed"><parent>base_link</parent><child>heading_marker</child></joint>
     <joint name="lidar_joint" type="fixed"><parent>base_link</parent><child>lidar_link</child></joint>
+    <joint name="turntable_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>turntable_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <damping>0.002</damping>
+          <friction>0.0</friction>
+        </dynamics>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+      <sensor name="turntable_ft" type="force_torque">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <force_torque>
+          <frame>child</frame>
+          <measure_direction>child_to_parent</measure_direction>
+        </force_torque>
+      </sensor>
+    </joint>
     <joint name="left_wheel_joint" type="revolute">
       <parent>base_link</parent><child>left_wheel</child>
       <axis><xyz>0 0 1</xyz></axis>

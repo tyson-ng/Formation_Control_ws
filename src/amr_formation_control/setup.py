@@ -20,6 +20,9 @@ setup(
         'console_scripts': [
             'formation_node = amr_formation_control.formation_node:main',
             'formation_observer = amr_formation_control.formation_observer:main',
+            'actuator_sim_node = amr_formation_control.actuator_sim_node:main',
+            'odom_realism_node = amr_formation_control.odom_realism_node:main',
+            'lidar_realism_filter = amr_formation_control.lidar_realism_filter:main',
         ],
     },
 )
